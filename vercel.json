@@ -1,0 +1,52 @@
+{
+  "functions": {
+    "api/*.py": {
+      "maxDuration": 10
+    }
+  },
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, POST, OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/register",
+      "destination": "/api/register.py"
+    },
+    {
+      "source": "/api/heartbeat",
+      "destination": "/api/heartbeat.py"
+    },
+    {
+      "source": "/api/launch",
+      "destination": "/api/launch.py"
+    },
+    {
+      "source": "/api/assignments/:colab_id",
+      "destination": "/api/assignments.py"
+    },
+    {
+      "source": "/api/status",
+      "destination": "/api/status.py"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/api/index.py"
+    }
+  ]
+}
